@@ -27,6 +27,8 @@ import os
 from datetime import datetime,timezone
 from fastapi.responses import FileResponse
 
+from fastapi.responses import Response
+
 
 
 
@@ -48,6 +50,18 @@ app = FastAPI()
 @app.get("/google7e8526a78a86b2d9.html")
 async def google_verification():
     return FileResponse("google7e8526a78a86b2d9.html")
+
+@app.get("/sitemap.xml", include_in_schema=False)
+async def sitemap():
+    xml_content = """<?xml version="1.0" encoding="UTF-8"?>
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+        <url>
+            <loc>https://clout-eq64.onrender.com/</loc>
+        </url>
+    </urlset>
+    """
+
+    return Response(content=xml_content, media_type="application/xml")
 
 def hash_token(raw: str) -> str:
     return hashlib.sha256(raw.encode()).hexdigest()
