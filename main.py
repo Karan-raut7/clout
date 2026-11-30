@@ -25,6 +25,7 @@ from services.auth_service import create_refresh_token
 from sqlalchemy.exc import SQLAlchemyError
 import os
 from datetime import datetime,timezone
+from fastapi.responses import FileResponse
 
 
 
@@ -43,6 +44,10 @@ load_dotenv()
 
 
 app = FastAPI()
+
+@app.get("/google7e8526a78a86b2d9.html")
+async def google_verification():
+    return FileResponse("google7e8526a78a86b2d9.html")
 
 def hash_token(raw: str) -> str:
     return hashlib.sha256(raw.encode()).hexdigest()

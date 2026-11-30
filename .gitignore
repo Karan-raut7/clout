@@ -7,3 +7,6 @@ venv/
 clout_backup_before_dms.sql
 *.db
 *.sql
+
+*.dump
+*.sql
