@@ -63,6 +63,16 @@ async def sitemap():
 
     return Response(content=xml_content, media_type="application/xml")
 
+
+@app.get("/robots.txt", include_in_schema=False)
+async def robots():
+    content = """User-agent: *
+Allow: /
+
+Sitemap: https://clout-eq64.onrender.com/sitemap.xml
+"""
+    return Response(content=content, media_type="text/plain")
+
 def hash_token(raw: str) -> str:
     return hashlib.sha256(raw.encode()).hexdigest()
 
