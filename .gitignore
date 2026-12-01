@@ -4,7 +4,7 @@ __pycache__/
 .venv/
 venv/
 
-clout_backup_before_dms.sql
+tainu_backup_before_dms.sql
 *.db
 *.sql
 

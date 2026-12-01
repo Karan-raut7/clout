@@ -28,7 +28,7 @@ loginForm.addEventListener("submit", async function (event) {
         }
 
         setAccessToken(data.access_token);
-        window.location.href = "/";
+        window.location.href = "/app";
     } catch (error) {
         console.error("Login error:", error);
         errorMessage.textContent = "Something went wrong";

@@ -56,7 +56,7 @@ async def sitemap():
     xml_content = """<?xml version="1.0" encoding="UTF-8"?>
     <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
         <url>
-            <loc>https://clout-eq64.onrender.com/</loc>
+            <loc>https://tainu-eq64.onrender.com/</loc>
         </url>
     </urlset>
     """
@@ -69,7 +69,7 @@ async def robots():
     content = """User-agent: *
 Allow: /
 
-Sitemap: https://clout-eq64.onrender.com/sitemap.xml
+Sitemap: https://tainu-eq64.onrender.com/sitemap.xml
 """
     return Response(content=content, media_type="text/plain")
 
@@ -597,10 +597,20 @@ async def get_rooms(
 @app.get("/")
 async def home(request: Request):
     return templates.TemplateResponse(
-    request=request,
-    name="index.html",
-    context={}
-)
+        request=request,
+        name="home.html",
+        context={}
+    )
+
+
+@app.get("/app")
+async def application(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="index.html",
+        context={}
+    )
+
 @app.get("/room/{room_id}")
 async def room(
     request: Request,

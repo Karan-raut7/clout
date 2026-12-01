@@ -1,10 +1,12 @@
-
 let token = localStorage.getItem("access_token");
 let refreshPromise = null;
 
-if (!token) {
-    window.location.href = "/login-page";
+async function initializeAuth() {
+    if (!token) {
+        await refreshAccessToken();
+    }
 }
+
 async function refreshAccessToken() {
 
     if (!refreshPromise) {
@@ -48,7 +50,6 @@ async function refreshAccessToken() {
 async function apiFetch(url, options = {}) {
 
     const makeRequest = () => {
-
         const headers = new Headers(options.headers || {});
 
         if (token) {
@@ -68,43 +69,11 @@ async function apiFetch(url, options = {}) {
         return response;
     }
 
-    // Wait for the shared refresh operation.
+    console.log("Access token rejected. Attempting refresh...");
+
     await refreshAccessToken();
 
-    // Retry using the updated access token.
     return makeRequest();
-
-console.log("Access token rejected. Attempting refresh...");
-    // Access token expired. Request a new one.
-    const refreshResponse = await fetch("/auth/refresh", {
-        method: "POST",
-        credentials: "same-origin"
-    });
-
-    // Refresh failed
-    if (!refreshResponse.ok) {
-        localStorage.removeItem("access_token");
-        window.location.href = "/login-page";
-        throw new Error("Session expired");
-    }
-
-    // Save new access token
-    const refreshData = await refreshResponse.json();
-
-    token = refreshData.access_token;
-
-    localStorage.setItem("access_token", token);
-
-    // Retry original request
-    const retryHeaders = new Headers(options.headers || {});
-
-    retryHeaders.set("Authorization", `Bearer ${token}`);
-
-    return fetch(url, {
-        ...options,
-        headers: retryHeaders,
-        credentials: "same-origin"
-    });
 }
 
 const roomNameInput = document.querySelector("#roomName");
@@ -316,8 +285,19 @@ document.querySelectorAll(".filter-btn[data-filter]").forEach((button) => {
 });
 
 // ---------- Startup ----------
-if (token) {
-    loadRooms();
-    loadDirectMessages();
-    loadUsers();
+async function startApp() {
+    try {
+        await initializeAuth();
+
+        await Promise.all([
+            loadRooms(),
+            loadDirectMessages(),
+            loadUsers()
+        ]);
+
+    } catch (error) {
+        console.error("App initialization failed:", error);
+    }
 }
+
+startApp();

@@ -6,9 +6,10 @@ let token = localStorage.getItem("access_token");
 let ws = null;
 let refreshPromise = null;
 
-
-if (!token) {
-    window.location.href = "/login-page";
+async function initializeAuth() {
+    if (!token) {
+        await refreshAccessToken();
+    }
 }
 
 async function refreshAccessToken() {
@@ -91,13 +92,26 @@ const parts = window.location.pathname.split("/");
 const kind = parts[1];           // "room" or "dm"
 const roomId = Number(parts[2]);
 
-if (kind === "dm") {
-    apiFetch("/dms")
-        .then((res) => res.json())
-        .then((dms) => {
-            const dm = dms.find((d) => d.thread_id === roomId);
-            if (dm) document.getElementById("room-name").textContent = dm.username;
-        });
+async function loadDMTitle() {
+    if (kind !== "dm") return;
+
+    try {
+        const response = await apiFetch("/dms");
+
+        if (!response.ok) {
+            throw new Error("Failed to load DM details");
+        }
+
+        const dms = await response.json();
+        const dm = dms.find((d) => d.thread_id === roomId);
+
+        if (dm) {
+            document.getElementById("room-name").textContent = dm.username;
+        }
+
+    } catch (error) {
+        console.error("DM TITLE ERROR:", error);
+    }
 }
 
 const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
@@ -139,7 +153,21 @@ async function connectWebSocket() {
     }
 }
 
-connectWebSocket();
+async function startChat() {
+    try {
+        await initializeAuth();
+
+        await loadDMTitle();
+
+        await connectWebSocket();
+
+    } catch (error) {
+        console.error("CHAT INITIALIZATION ERROR:", error);
+    }
+}
+
+startChat();
+
 
 function addSystemMessage(text) {
     const li = document.createElement("li");
@@ -278,7 +306,7 @@ sendButton.addEventListener("click", sendMessage);
 
 //  Navigation 
 backButton.addEventListener("click", () => {
-    window.location.href = "/";
+    window.location.href = "/app";
 });
 
 menuButton.addEventListener("click", () => {

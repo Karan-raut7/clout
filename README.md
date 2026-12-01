@@ -1,8 +1,8 @@
-# 🗣️ Clout
+# 🗣️ tainu
 
 > A real-time chat application built with FastAPI, WebSockets, and PostgreSQL.
 
-Clout is a real-time chat application where users can create rooms, join conversations, and exchange messages instantly.
+tainu is a real-time chat application where users can create rooms, join conversations, and exchange messages instantly.
 
 Built from scratch to explore backend development, authentication, database management, and real-time communication.
 
@@ -55,5 +55,5 @@ Make sure you have installed:
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Karan-raut7/clout.git
-cd clout
+git clone https://github.com/Karan-raut7/tainu.git
+cd tainu
